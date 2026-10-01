@@ -82,7 +82,7 @@ modules:
 cta:
   kicker: 'Get in touch'
   title: 'See Siphon on a real engagement.'
-  text: 'Siphon is in active development and is supplied for authorized assessments only. Reach out for a walkthrough or to hear when it becomes available.'
+  text: 'Siphon is not public and is supplied for authorized assessments only. Reach out for a walkthrough or to hear when it becomes available.'
   primary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=Siphon%20demo' }
   secondary: { text: 'More from Security Buffor', url: 'https://securitybuffor.com' }
 ---
