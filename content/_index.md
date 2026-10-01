@@ -8,7 +8,7 @@ hero:
   text: 'Run an authorized phishing assessment end to end — scenario, lure, landing page, launch, and evidence — with scope enforced by the engine itself.'
   screen: 'images/siphon/slides/10-campaign-results.png'
   screen_alt: 'Siphon campaign dashboard with delivery funnel, per-stage submissions, and qualification summary'
-  screen_title: 'SIPHON.EXE — CAMPAIGN DASHBOARD'
+  screen_title: 'SIPHON — CAMPAIGN DASHBOARD'
   primary: { text: 'Take the tour', url: '#tour' }
   secondary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=Siphon%20demo' }
   specs:
