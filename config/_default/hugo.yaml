@@ -1,5 +1,5 @@
-# Siphon — product showcase site (single page, no documentation)
-title: 'Siphon'
+# SIPHON — product showcase site (single page, no documentation)
+title: 'SIPHON'
 baseURL: 'https://siphon.securitybuffor.com/'
 theme: 'monoblood'
 locale: 'en-US'

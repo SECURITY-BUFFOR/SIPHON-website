@@ -1,16 +1,16 @@
 ---
-title: 'Siphon — Social Engineering Assessment Platform'
-description: 'Siphon is a social engineering assessment platform by Security Buffor: scenario library, multi-stage landing pages, distributed agents, scope enforcement, and evidence-grade reporting for authorized phishing assessments.'
+title: 'SIPHON — Social Engineering Assessment Platform'
+description: 'SIPHON is a social engineering assessment platform by Security Buffor: scenario library, multi-stage landing pages, distributed agents, scope enforcement, and evidence-grade reporting for authorized phishing assessments.'
 
 hero:
   kicker: 'Social engineering assessment platform'
   lead: 'Targets in. Evidence out.'
   text: 'Run an authorized phishing assessment end to end — scenario, lure, landing page, launch, and evidence — with scope enforced by the engine itself.'
   screen: 'images/siphon/slides/10-campaign-results.png'
-  screen_alt: 'Siphon campaign dashboard with delivery funnel, per-stage submissions, and qualification summary'
+  screen_alt: 'SIPHON campaign dashboard with delivery funnel, per-stage submissions, and qualification summary'
   screen_title: 'SIPHON — CAMPAIGN DASHBOARD'
   primary: { text: 'Take the tour', url: '#tour' }
-  secondary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=Siphon%20demo' }
+  secondary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=SIPHON%20demo' }
   specs:
     - { key: 'Scenarios', value: '12 built-in · 7 categories' }
     - { key: 'Pages', value: 'Multi-stage, branching' }
@@ -70,19 +70,19 @@ showcase:
 
 modules:
   title: 'Modules'
-  text: 'Siphon modules are regular Django apps, discovered by the same plugin system the agent uses. Qualification modules ship in the box; everything else is an extension point.'
+  text: 'SIPHON modules are regular Django apps, discovered by the same plugin system the agent uses. Qualification modules ship in the box; everything else is an extension point.'
   points_label: 'Extension points'
   extensions:
     - { name: 'API endpoint', text: 'Add routes under /api/plugins/' }
     - { name: 'Qualification', text: 'Add a module to the request pipeline' }
     - { name: 'Importer', text: 'Turn any file format into a target group' }
     - { name: 'Signals', text: 'React to campaign and result events' }
-    - { name: 'Frontend', text: 'Embed a page in the Siphon sidebar' }
+    - { name: 'Frontend', text: 'Embed a page in the SIPHON sidebar' }
 
 cta:
   kicker: 'Get in touch'
-  title: 'See Siphon on a real engagement.'
-  text: 'Siphon is not public and is supplied for authorized assessments only. Reach out for a walkthrough or to hear when it becomes available.'
-  primary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=Siphon%20demo' }
+  title: 'See SIPHON on a real engagement.'
+  text: 'SIPHON is not public and is supplied for authorized assessments only. Reach out for a walkthrough or to hear when it becomes available.'
+  primary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=SIPHON%20demo' }
   secondary: { text: 'More from Security Buffor', url: 'https://securitybuffor.com' }
 ---
