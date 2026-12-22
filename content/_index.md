@@ -1,88 +1,79 @@
----
-title: 'SIPHON — Social Engineering Assessment Platform'
-description: 'SIPHON is a social engineering assessment platform by Security Buffor: scenario library, multi-stage landing pages, distributed agents, scope enforcement, and evidence-grade reporting for authorized phishing assessments.'
++++
+lead = 'Run an authorized phishing assessment from the first email to the evidence for the report.'
+text = 'For authorized assessments only. Every campaign carries a signed scope: the domains it may target, when it starts and ends, and a kill switch. SIPHON will not launch outside of it.'
 
-hero:
-  kicker: 'Social engineering assessment platform'
-  lead: 'Targets in. Evidence out.'
-  text: 'Run an authorized phishing assessment end to end — scenario, lure, landing page, launch, and evidence — with scope enforced by the engine itself.'
-  screen: 'images/siphon/slides/10-campaign-results.png'
-  screen_alt: 'SIPHON campaign dashboard with delivery funnel, per-stage submissions, and qualification summary'
-  screen_title: 'SIPHON — CAMPAIGN DASHBOARD'
-  primary: { text: 'Take the tour', url: '#tour' }
-  secondary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=SIPHON%20demo' }
-  specs:
-    - { key: 'Scenarios', value: '12 built-in · 7 categories' }
-    - { key: 'Pages', value: 'Multi-stage, branching' }
-    - { key: 'Guardrails', value: 'Domain · window · kill switch' }
-    - { key: 'Output', value: 'Live timeline + XLSX' }
+[[actions]]
+  label = 'Source code'
+  url = 'https://github.com/SECURITY-BUFFOR/SIPHON'
+[[actions]]
+  label = 'Request a demo'
+  url = 'mailto:h4mr3r@securitybuffor.com?subject=SIPHON%20demo'
 
-trust:
-  items:
-    - { name: 'Authorized use only', text: 'Every campaign carries a signed scope: allowed domains, a start and end time, and a kill switch.' }
-    - { name: 'Scope enforced', text: 'A campaign cannot launch against a domain or a moment outside its authorization.' }
-    - { name: 'Fully audited', text: 'Every mutating action is recorded with actor, diff, and source address.' }
+[[features]]
+  name = 'Landing pages'
+  text = 'Model the whole chain instead of one form. Stages advance on submission, branch on field rules and capture only the fields you authorize: login, then TOTP, then push approval.'
+[[features]]
+  name = 'Campaigns'
+  text = 'Set the send window, the interval and the jitter, and pause, resume or cancel while it runs. Celery workers deliver the mail and results come back over WebSocket.'
+[[features]]
+  name = 'Agents'
+  text = 'The control plane stays on your internal network. A disposable agent faces the targets, serves the pages and sends events home in batches. Register as many as the engagement needs.'
+[[features]]
+  name = 'Qualification'
+  text = 'A chain of modules decides who is in scope. The authorized recipient sees the exercise; scanners, sandboxes and everyone else get a harmless page.'
+[[features]]
+  name = 'Evidence'
+  text = 'Every recipient gets an ordered, timestamped record that exports to XLSX.'
+[[features]]
+  name = 'Audit log'
+  text = 'Every change is recorded with who made it, what changed and the source address.'
+[[features]]
+  name = 'Sign-in'
+  text = 'TOTP, FIDO2 security keys and backup codes for operator accounts.'
 
-pipeline:
-  title: 'Assessment pipeline'
-  steps:
-    - { name: 'Scope', text: 'Set allowed domains and a time window.' }
-    - { name: 'Build', text: 'Pick a scenario, adapt lure and pages.' }
-    - { name: 'Launch', text: 'Deliver through a dedicated agent.' }
-    - { name: 'Track', text: 'Watch events land in real time.' }
-    - { name: 'Debrief', text: 'Export evidence for the report.' }
+[[sections]]
+  id = 'scenarios'
+  title = 'Scenarios'
+  text = 'Twelve scenarios are built in. Each comes with its email, its pages and a qualification preset, and leaves slots for the branding. Clone one and adapt it, or build your own and export it for the team.'
+  rows = [
+    ['Scenario', 'What the recipient gets', 'Category', 'Level'],
+    ['Report-only baseline', 'An email with no landing page, to measure how many people report it', 'Training', 'basic'],
+    ['Click-only awareness', 'A page that explains the test and captures nothing', 'Training', 'basic'],
+    ['Benefits enrollment', 'An HR benefits portal login', 'HR', 'basic'],
+    ['Password expiry', 'An IT notice with a password reset form', 'IT helpdesk', 'basic'],
+    ['Shared document', 'A document preview, then a sign-in', 'Document lure', 'basic'],
+    ['Invoice approval', 'An invoice that needs a sign-in to approve', 'Document lure', 'moderate'],
+    ['SSO portal', 'A generic single sign-on page', 'Credential harvest', 'basic'],
+    ['Google Workspace', 'A Google consent page', 'Credential harvest', 'basic'],
+    ['Corporate VPN', 'A VPN login, then an MFA prompt', 'Credential harvest', 'moderate'],
+    ['Microsoft 365', 'A Microsoft 365 sign-in', 'Credential harvest', 'basic to advanced'],
+    ['TOTP capture', 'A login, then a one-time code', 'MFA phishing', 'moderate'],
+    ['MFA push fatigue', 'A login, a push prompt, then a wait for approval', 'MFA phishing', 'advanced'],
+  ]
 
-tour:
-  title: 'Product tour'
-  text: 'Follow an assessment from hardened operator access and the scenario library through lure authoring, staged pages, launch controls, and the evidence you hand back.'
+[[sections]]
+  id = 'modules'
+  title = 'Modules'
+  text = 'Modules are regular Django apps, found by the same plugin system the agent uses. You can add your own at five points.'
+  [[sections.items]]
+    name = 'API endpoint'
+    text = 'Add routes under /api/plugins/.'
+  [[sections.items]]
+    name = 'Qualification'
+    text = 'Add a check to the request pipeline.'
+  [[sections.items]]
+    name = 'Importer'
+    text = 'Turn any file format into a target group.'
+  [[sections.items]]
+    name = 'Signals'
+    text = 'React to campaign and result events.'
+  [[sections.items]]
+    name = 'Frontend'
+    text = 'Add a page to the sidebar.'
 
-features:
-  title: 'Features'
-  text: 'Professional social engineering assessment with a terminal-noir aesthetic.'
-  items:
-    - name: 'Multi-stage landing pages'
-      description: 'Model the real chain, not a single form. Stages advance on submission, branch on field rules, and capture exactly the fields you authorize — login, then TOTP, then push approval.'
-    - name: 'Scenario library'
-      description: 'Twelve built-in scenarios across seven categories and three difficulty tiers. Clone one, drop your branding into its slots, and launch — or export it to share across the team.'
-    - name: 'Campaign engine'
-      description: 'Schedule a send window, throttle the interval, add jitter, and pause, resume, or cancel mid-flight. Celery workers handle delivery; results stream back over WebSocket.'
-    - name: 'Distributed agents'
-      description: 'The control plane stays on your internal network. A disposable agent faces the targets, serves pages, and batches events home — register as many as the engagement needs.'
-    - name: 'Traffic qualification'
-      description: 'Sixteen pluggable modules decide who is in scope. The authorized recipient sees the exercise; scanners, sandboxes, and everyone else get a benign response and no exposure.'
-    - name: 'Authorization & audit'
-      description: 'Allowed domains, a start and end time, and a kill switch are enforced at launch. Operator accounts carry TOTP, FIDO2, and backup codes, and every change lands in the audit log.'
-
-showcase:
-  title: 'Scenario library'
-  text: 'Start from a proven scenario instead of a blank campaign. Clone it, fill its branding slots, and adapt the chain to the engagement.'
-  chips_label: 'Categories'
-  scale_label: 'Difficulty'
-  chips:
-    - 'Credential harvest'
-    - 'MFA phishing'
-    - 'Document lure'
-    - 'IT helpdesk'
-    - 'HR corporate'
-    - 'Training'
-    - 'Custom'
-  scale: ['Advanced', 'Moderate', 'Basic']
-
-modules:
-  title: 'Modules'
-  text: 'SIPHON modules are regular Django apps, discovered by the same plugin system the agent uses. Qualification modules ship in the box; everything else is an extension point.'
-  points_label: 'Extension points'
-  extensions:
-    - { name: 'API endpoint', text: 'Add routes under /api/plugins/' }
-    - { name: 'Qualification', text: 'Add a module to the request pipeline' }
-    - { name: 'Importer', text: 'Turn any file format into a target group' }
-    - { name: 'Signals', text: 'React to campaign and result events' }
-    - { name: 'Frontend', text: 'Embed a page in the SIPHON sidebar' }
-
-cta:
-  kicker: 'Get in touch'
-  title: 'See SIPHON on a real engagement.'
-  text: 'SIPHON is not public and is supplied for authorized assessments only. Reach out for a walkthrough or to hear when it becomes available.'
-  primary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=SIPHON%20demo' }
-  secondary: { text: 'More from Security Buffor', url: 'https://securitybuffor.com' }
----
+[[sections]]
+  id = 'qualification'
+  title = 'Qualification modules included'
+  text = 'Each one returns a verdict on a request. Anything that is not the authorized recipient, such as a scanner, a replayed link, or a visit from outside the agreed place or time, gets the harmless page you configured.'
+  names = ['AuthzGate', 'GeoScope', 'NetScope', 'DeviceLock', 'TemporalGuard', 'ReplayGuard', 'BotFilter', 'BehaviorGate', 'BrowserPrint', 'TLSProfile', 'NetworkIntel', 'Classifier', 'Interstitial', 'ProgressiveReveal', 'Polymorph', 'WebObf']
++++

@@ -1,0 +1,33 @@
+a
+raa
+r  aa
+r    ab
+r     bb
+r       bb
+q         cc
+q           cc
+q            c
+q    fee     c
+q    f  ee   ds
+q    f    ee d ss
+p    f     ddd   tt
+p    f       d     tu
+p     gg             uu
+p       gg             v
+p    zz   gh           v
+ po  zz     hh      x  v
+   oo         hh    x  v
+     oo         hi   x w
+       nn         ii  xw
+         nn        i  xwyyy
+           nn      i   wy
+            m      j
+            m      j
+            m      j
+            m      j
+            m      j
+            l      j
+             l     k
+              ll   k
+                lk k
+                  kk

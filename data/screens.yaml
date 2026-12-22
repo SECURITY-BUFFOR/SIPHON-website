@@ -1,0 +1,13 @@
+# The first one is shown when the page opens. image: a file in assets/images/screens/
+- { label: Scenarios, image: 03-scenarios.png, alt: "Scenario library with built-in scenarios tagged by category and difficulty", text: "Pick a built-in scenario, clone it, or start your own." }
+- { label: Email, image: 04-email-template.png, alt: "Email template editor with merge variables and a preview", text: "Write the message with merge variables and see it rendered beside you." }
+- { label: Pages, image: 05-landing-pages.png, alt: "Landing page editor with ordered stages, capture settings and a preview", text: "Put stages in order, branch on submitted fields and choose what is captured." }
+- { label: Groups, image: 06-groups.png, alt: "Target group with imported recipients", text: "Import recipients from CSV with position, department and custom fields." }
+- { label: Delivery, image: 07-sending-profiles.png, alt: "Sending profile form with SMTP host, credentials and sender", text: "SMTP credentials are stored encrypted. A test send checks them." }
+- { label: Guardrails, image: 08-evasion-presets.png, alt: "Preset editor listing the qualification modules", text: "Choose which modules decide who is in scope, and what everyone else sees." }
+- { label: Launch, image: 09-campaign-setup.png, alt: "Campaign form with agent, schedule, groups and a summary", text: "Combine template, groups, pages and agent, then set the window, interval and jitter." }
+- { label: Results, image: 10-campaign-results.png, alt: "Campaign dashboard with totals and submissions per stage", text: "Sent, opened, clicked and submitted, updated as events arrive." }
+- { label: Evidence, image: 11-target-timeline.png, alt: "One recipient's event timeline and captured fields", text: "The full, ordered timeline of one recipient." }
+- { label: Agents, image: 12-agents.png, alt: "List of agents with address, status and last heartbeat", text: "Every agent, its address, its health and its last heartbeat." }
+- { label: Sign-in, image: 01-login.png, alt: "Sign-in screen with username and password fields", text: "One entry point for the assessment team." }
+- { label: MFA, image: 02-mfa.png, alt: "Prompt to set up multi-factor authentication after sign-in", text: "Operators are asked to set up a second factor." }
