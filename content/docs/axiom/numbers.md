@@ -1,0 +1,76 @@
++++
+title = 'Numbers in your design'
+weight = 390
+description = "Report fields that take the numbers of campaigns."
++++
+
+A design can have fields for the numbers of the campaigns, and show them as tables or charts. SIPHON fills every
+report field with one of these ids:
+
+| Field | Type | |
+|---|---|---|
+| `siphon_people` | object | People in all chosen campaigns together, each of them once |
+| `siphon_campaigns` | list of objects | A line for each campaign, the first one first |
+| `siphon_services` | list of objects | The services for which somebody gave a password |
+| `siphon_departments` | list of objects | The departments. Small ones are put together, and it is empty when that says nothing |
+
+Give it the fields that you need from the tables below. SIPHON leaves out what the design does not have. Require only
+those that always have a value: `ended`, `reported`, `first_password`, `first_report` and `before_report` can be empty,
+and so can `siphon_services` and `siphon_departments`.
+
+`siphon_people`:
+
+| Field in it | Type | |
+|---|---|---|
+| `sent` | number | People who were sent an email |
+| `clicked` | number | People who opened the link |
+| `answered` | number | People who sent a form without a password |
+| `codes` | number | People who gave a one-time code |
+| `gave` | number | People who gave a password |
+| `real` | number | People whose password was real |
+| `unsure` | number | People of whom reviewers could not find out whether their password was real |
+| `to_decide` | number | Passwords that no reviewer has decided on yet |
+| `reported` | number | People who reported an email. Empty if nobody knows |
+
+`siphon_campaigns`:
+
+| Field in it | Type | |
+|---|---|---|
+| `name` | string | Name of the campaign |
+| `started` | date | Its first day |
+| `ended` | date | Its last day. Empty while it is running |
+| `sent` | number | People who were sent an email |
+| `clicked` | number | People who opened the link |
+| `answered` | number | People who sent a form without a password |
+| `codes` | number | People who gave a one-time code |
+| `gave` | number | People who gave a password |
+| `real` | number | People whose password was real |
+| `reported` | number | People who reported an email. Empty if nobody knows |
+| `first_password` | string | Time from the first email to the first password |
+| `first_report` | string | Time from the first email to the first report |
+| `before_report` | number | People who gave a password before the first report |
+
+`siphon_services`:
+
+| Field in it | Type | |
+|---|---|---|
+| `name` | string | Name of the service |
+| `gave` | number | People who gave a password |
+| `real` | number | People whose password was real |
+
+`siphon_departments`:
+
+| Field in it | Type | |
+|---|---|---|
+| `name` | string | Name of the department |
+| `sent` | number | People who were sent an email |
+| `clicked` | number | People who opened the link |
+| `gave` | number | People who gave a password |
+
+A `number` can also be a `string` in your design. In a template of AXIOM this makes one line for each campaign:
+
+```html
+<tr v-for="c in report.siphon_campaigns">
+  <td>{{ c.name }}</td><td>{{ c.sent }}</td><td>{{ c.clicked }}</td><td>{{ c.gave }}</td><td>{{ c.real }}</td>
+</tr>
+```

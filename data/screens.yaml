@@ -1,0 +1,14 @@
+# The first one is shown when the page opens. image: a file in assets/images/screens/
+# All people, companies and numbers in the pictures are invented.
+- { label: Results, image: 01-results.png, alt: "Results of a campaign: how many people opened the email, clicked, answered and gave a password, and how fast", text: "How far people went, and how fast. A bar opens the list of the people behind it." }
+- { label: Compare, image: 02-compare.png, alt: "Two campaigns side by side with their shares, and bars for each department", text: "Several campaigns of a company side by side, by department." }
+- { label: One person, image: 03-person.png, alt: "What one person did, step by step, and the answers they gave", text: "Every step of one person with its time, and what they answered." }
+- { label: Review, image: 04-review.png, alt: "Review of passwords with the buttons Real, Not real and Unsure", text: "Reviewers decide which passwords were real. Often the length and the username are enough." }
+- { label: Engagement, image: 05-engagement.png, alt: "An engagement with its campaigns, scope, dates and people at the client", text: "The authorized test: domains, dates, people at the client, and one button that stops everything." }
+- { label: Start, image: 06-campaign.png, alt: "List of what a campaign needs before it can start, with one thing missing", text: "A campaign starts when nothing is missing. SIPHON says what is." }
+- { label: Scenario, image: 07-ways.png, alt: "The ways through a scenario: email, questionnaire, sign-in page and explanation", text: "An email and any number of pages. Rules decide who comes where." }
+- { label: Pages, image: 08-page.png, alt: "The page editor with blocks, the page and the settings of the selected button", text: "Import a page or build one, and change it by clicking on it." }
+- { label: Code, image: 09-code.png, alt: "The HTML of a page with its styles, fields and rules", text: "Or change its HTML, styles and scripts." }
+- { label: Email, image: 10-email.png, alt: "The email of a scenario in the editor, with subject, links and the text without HTML", text: "The email is made the same way, or imported from a file." }
+- { label: AXIOM, image: 11-axiom.png, alt: "Steps that connect SIPHON with AXIOM", text: "AXIOM imports the numbers and findings into the report." }
+- { label: Audit log, image: 12-audit.png, alt: "The audit log with sign-ins and verdicts about passwords", text: "Who did what and when. A changed or missing entry is noticed." }
