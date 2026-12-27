@@ -77,11 +77,11 @@ text = 'For authorized tests only. SIPHON asks for the signed authorization, the
 [[sections]]
   id = 'install'
   title = 'Install'
-  text = 'You need a Linux host with Docker and the Compose plugin, 2 CPU cores and 4 GB of RAM.'
+  text = 'You need a Linux host with 2 CPU cores, 4 GB of RAM and Docker 25 or newer. The script checks Docker first and offers to install it.'
   code = '''
 git clone https://github.com/SECURITY-BUFFOR/SIPHON.git siphon && cd siphon
-deploy/install.sh --host siphon.example.com --proxy'''
-  note = 'The script asks for the first administrator, builds the image and starts everything, with an HTTPS proxy in front.'
+deploy/install.sh --proxy'''
+  note = 'It asks for the name of your server and the first administrator, builds the image and starts everything, with an HTTPS proxy in front.'
   [[sections.links]]
     label = 'Install guide'
     url = '/docs/setup/installation/'

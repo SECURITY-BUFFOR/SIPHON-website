@@ -17,7 +17,7 @@ These certificates are for SIPHON itself. The pages of campaigns have [their own
 ## The proxy that comes with SIPHON
 
 ```sh
-deploy/install.sh --host siphon.example.com --proxy
+deploy/install.sh --proxy
 ```
 
 This also sets up [Caddy](https://caddyserver.com) in front of SIPHON, from the folder `deploy/proxy`. It

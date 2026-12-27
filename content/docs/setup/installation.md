@@ -8,7 +8,8 @@ SIPHON runs with Docker Compose: the server with its web interface, and PostgreS
 
 You need
 
-- a Linux machine with Docker 25 or newer and its Compose plugin, 2 CPU cores and 4 GB of memory;
+- a Linux machine with 2 CPU cores and 4 GB of memory;
+- Docker 25 or newer with its Compose and buildx plugins, see [Docker](#docker);
 - a name for SIPHON, for example `siphon.example.com`;
 - HTTPS for that name: with the [proxy that comes with SIPHON](/docs/setup/https/#the-proxy-that-comes-with-siphon), with
   [your own](/docs/setup/https/#your-own-reverse-proxy) (Caddy, nginx, Traefik …), or, on one machine or in a closed
@@ -21,24 +22,47 @@ served from here, but by [agents](/docs/agents/set-up/).
 
 ```sh
 git clone https://github.com/SECURITY-BUFFOR/SIPHON.git siphon && cd siphon
-deploy/install.sh --host siphon.example.com --proxy
+deploy/install.sh --proxy
 ```
 
-The script asks for the first administrator, then does the rest: it makes secrets, builds the image,
+The script asks for the name under which people open SIPHON and for the first administrator, then does the rest: it makes secrets, builds the image,
 starts everything and creates the account.
 
 | Option | |
 |---|---|
+| `--host siphon.your-company.com` | The name under which people open SIPHON, instead of being asked for it. |
 | `--port 127.0.0.1:8100` | Where SIPHON listens. Keep it on `127.0.0.1` when the proxy runs on the same machine. |
 | `--image registry.example.com/siphon:1.0.0` | Use an image you built elsewhere instead of building one here. |
 | `--proxy` | Set up the [HTTPS proxy](/docs/setup/https/#the-proxy-that-comes-with-siphon), too. Leave it out for your own. |
 | `--local` | SIPHON answers HTTPS itself, see [Local certificates](/docs/setup/https/#local-certificates). No proxy is needed. |
 | `--no-tls` | For trying SIPHON out without HTTPS. Never with real data. |
 
-Without questions: set `SIPHON_ADMIN` and `SIPHON_PASSWORD` for the script.
+Without questions: pass `--host`, and set `SIPHON_ADMIN` and `SIPHON_PASSWORD` for the script.
 
 **Then do two things at once:** store a copy of `deploy/app.env` in a safe place, and set up copying
 of the backups to another machine. See [Backups](/docs/setup/backups/).
+
+## Docker
+
+The packages of Debian and Ubuntu are often too old or lack a plugin. Debian 12, for example, has Docker 20.10 without
+`buildx`. The script checks this before it does anything. When you run it as root, it offers to install Docker's own
+packages in place of them. You can do that yourself, too:
+
+```sh
+curl -fsSL https://get.docker.com | sudo sh
+```
+
+Containers that run on the machine stop meanwhile. Images and volumes stay.
+
+## The name
+
+Every computer that opens SIPHON, and every agent, has to find the server under its name. Add the name to your DNS. To try
+SIPHON out, a line in the hosts file of your computer is enough (`/etc/hosts`, or
+`C:\Windows\System32\drivers\etc\hosts`):
+
+```text
+192.0.2.10 siphon.your-company.com
+```
 
 ## What comes next
 
