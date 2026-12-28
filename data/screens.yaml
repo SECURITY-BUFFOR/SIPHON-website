@@ -10,5 +10,5 @@
 - { label: Pages, image: 08-page.png, alt: "The page editor with blocks, the page and the settings of the selected button", text: "Import a page or build one, and change it by clicking on it." }
 - { label: Code, image: 09-code.png, alt: "The HTML of a page with its styles, fields and rules", text: "Or change its HTML, styles and scripts." }
 - { label: Email, image: 10-email.png, alt: "The email of a scenario in the editor, with subject, links and the text without HTML", text: "The email is made the same way, or imported from a file." }
-- { label: AXIOM, image: 11-axiom.png, alt: "Steps that connect SIPHON with AXIOM", text: "AXIOM imports the numbers and findings into the report." }
+- { label: AXIOM, image: 11-axiom.png, alt: "Steps that connect SIPHON with AXIOM", text: "AXIOM imports the findings, the numbers and the scenarios into the report." }
 - { label: Audit log, image: 12-audit.png, alt: "The audit log with sign-ins and verdicts about passwords", text: "Who did what and when. A changed or missing entry is noticed." }

@@ -11,5 +11,7 @@ SIPHON guesses what the columns are; correct it where it is wrong. Only the emai
 name, last name, department and position can be used in emails and on pages, and so can every other column:
 "Office" becomes `{{ extra.office }}`.
 
+Departments and positions also decide [which page somebody gets to](/docs/scenarios/pages/#departments-and-positions).
+
 An import updates the people who are on the list already. It can also take off those who are no longer in the
 file. Names, addresses and everything else about people are stored encrypted.

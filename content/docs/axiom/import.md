@@ -1,12 +1,12 @@
 +++
 title = 'Import into AXIOM'
 weight = 360
-description = "Connect SIPHON with AXIOM and import findings and numbers into a report."
+description = "Connect SIPHON with AXIOM and import findings, numbers and scenarios into a report."
 +++
 
 With a plugin [AXIOM](https://github.com/SECURITY-BUFFOR/AXIOM) imports the results of campaigns from SIPHON.
 Somebody opens a project there, chooses *SIPHON*, reads what the findings would say and imports those that
-belong in the report, together with the numbers of the campaigns. The [tutorial](/docs/axiom/tutorial/) goes through all of it once,
+belong in the report, together with the numbers of the campaigns and how their scenarios went. The [tutorial](/docs/axiom/tutorial/) goes through all of it once,
 with both programs on one computer.
 
 ## Set up
@@ -38,8 +38,9 @@ You need an administrator of SIPHON and access to the server of AXIOM. Update AX
 That is all. As soon as somebody opens *SIPHON* in a project, the page in SIPHON says when AXIOM called.
 
 For a report with the numbers of the campaigns, also choose **Download the design** on that page, and import the file in AXIOM under
-**Designs**. It is a [finished report for phishing campaigns](https://axiom.securitybuffor.com/designs/#social-engineering), in English. You can
-use a design of your own as well, [with fields for the numbers](/docs/axiom/numbers/) or without.
+**Designs**. It is a [finished report for phishing campaigns](https://axiom.securitybuffor.com/designs/#social-engineering), in English, with
+the flow graph of each scenario and places for screenshots. You can use a design of your own as well,
+[with fields for the numbers and scenarios](/docs/axiom/numbers/) or without.
 
 AXIOM asks SIPHON, never the other way round. So the machine of AXIOM has to reach SIPHON at the address that the page
 shows, which is `PUBLIC_URL` in `deploy/app.env` of SIPHON.
@@ -68,6 +69,9 @@ example from `openssl rand -hex 32`. Run `docker compose up -d` there before you
 
 Download the plugin again and unpack it over the old one (`unzip -o`). If you changed `url`, change it again. Then run
 `docker compose restart axiom axiom-worker` in the folder `deploy` of AXIOM. The key stays the same.
+
+If you use the design from SIPHON, download and import it again as well. AXIOM adds it beside the old one. Projects keep the
+design that they have; you can choose the new one in the settings of a project.
 
 ### If you set it up in an earlier way
 
@@ -160,6 +164,21 @@ see only those. You end the connection on either side.
 - If the design has [fields for them](/docs/axiom/numbers/), the numbers of the campaigns go into the report,
   too. When you import them again, they replace the ones that are there. All other fields stay as they are.
 
+### The scenarios and their screenshots
+
+If the design has the field [`siphon_scenarios`](/docs/axiom/numbers/), the page offers **Scenarios with their flow graph**.
+For each scenario AXIOM gets the sender, the subject, the web address, the pages with their fields, and the rules between
+them. The design from SIPHON draws the same graph from it as **Ways** in SIPHON, and lists what was stored of each field.
+Campaigns that went the same way share one scenario.
+
+Below the graph is a framed place for a screenshot of the email and of every page. SIPHON has no screenshots, so you put them
+in: open the section **Course of the Campaign** in AXIOM, go to the scenario, and paste or drop the picture into the field
+**Screenshot of the Email**, or **Screenshot** of a page. The text between the square brackets is the caption, for example
+`![Sign-in page, version 1.2, approved on 3 March](…)`. To leave a place out, type `-`.
+
+When you import the scenarios again, your pictures stay with the pages that they belong to. If a scenario or a page with a
+picture would disappear, the plugin names it, and imports nothing of it until you choose to.
+
 ## What AXIOM gets
 
 Whoever runs AXIOM can read everything that the plugin shows, and could ask SIPHON as any connected user. So
@@ -172,7 +191,9 @@ there is nothing about a single person in it:
   something about one person. A campaign in which only a few did can be left out.
 
 What it does get: the names of companies, engagements, campaigns, services, larger departments and the
-questions of forms, and the numbers. A finding stays in AXIOM when its engagement is deleted in SIPHON.
+questions of forms, and the numbers. Of each scenario it gets the sender, the subject, the web address, the names of the
+pages and the rules, with the departments, positions and texts that you wrote into them. What a rule compares a username with
+is left out. A finding stays in AXIOM when its engagement is deleted in SIPHON.
 
 The audit log of SIPHON notes who connected an account, and who created which finding in which project.
 

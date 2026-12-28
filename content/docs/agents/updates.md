@@ -14,7 +14,8 @@ An older agent stays connected, so a stop reaches it. It serves only what it can
 | 0.1 | Serves nothing |
 | 0.2 | Serves the pages, but not where only some people can [open them](/docs/campaigns/visitors/), and it shows "Not found" to everybody without a link |
 | 0.3 to 0.5 | As 0.6. Where a page [does not collect passwords](/docs/scenarios/fields/#without-collecting-passwords), it keeps nothing of them, not even the length |
-| 0.6 | Serves everything, but shows "Not found" where everybody without a link gets a [custom answer](/docs/campaigns/visitors/#a-custom-answer) |
+| 0.6 | As 0.7, but shows "Not found" where everybody without a link gets a [custom answer](/docs/campaigns/visitors/#a-custom-answer) |
+| 0.7 and 0.8 | Serve everything, except campaigns with rules about [departments and positions](/docs/scenarios/pages/#departments-and-positions). Those cannot start, and a running campaign gets no such rule |
 
 ## When SIPHON gets another certificate
 

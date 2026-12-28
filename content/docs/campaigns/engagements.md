@@ -37,6 +37,19 @@ people take part.
 
 **Change scope** adds domains or days only together with a new signed authorization. Narrowing it needs none.
 
+### The signed files
+
+**Signed authorizations** lists all files that were uploaded. The one marked "covers the scope" is the one that counts, and
+without it no campaign can start. If somebody uploaded the wrong file, an operator removes it there:
+
+- If a newer file is in the list, that one counts from then on.
+- An older one does not take over by itself, because it may have been signed for a smaller scope. Look at it, then choose
+  **Use for the scope**, or upload the right file.
+- While a campaign is running or paused, the file that covers it can be replaced but not removed. Upload the right one
+  first.
+
+The file itself is deleted. Its name, its checksum and who removed it stay in the audit log.
+
 ## Stop everything
 
 The button at the top of the engagement stops all its emails and closes all its pages. Everybody with a role in the company

@@ -14,7 +14,7 @@ text = 'For authorized tests only. SIPHON asks for the signed authorization, the
 
 [[features]]
   name = 'Scenarios'
-  text = 'An email and the pages behind its link: a questionnaire, then a sign-in, then an explanation, or any other order. Rules lead people on by what they answered. A library keeps scenarios for all your clients.'
+  text = 'An email and the pages behind its link: a questionnaire, then a sign-in, then an explanation, or any other order. Rules lead people on by what they answered, or by their department and position. A library keeps scenarios for all your clients.'
 [[features]]
   name = 'Page editor'
   text = 'Import a web page and change it by clicking on it, or in its HTML, styles and scripts. Keep parts of it as blocks for other pages.'
@@ -66,7 +66,7 @@ text = 'For authorized tests only. SIPHON asks for the signed authorization, the
 [[sections]]
   id = 'report'
   title = 'Report'
-  text = 'With its plugin, AXIOM imports the results of campaigns into a report: findings in English or Polish, and the numbers for tables and charts. Names, answers and passwords stay in SIPHON.'
+  text = 'With its plugin, AXIOM imports the results of campaigns into a report: findings in English or Polish, the numbers for tables and charts, and the flow graph of each scenario with places for screenshots. Names, answers and passwords stay in SIPHON.'
   [[sections.links]]
     label = 'Tutorial: campaign to report'
     url = '/docs/axiom/tutorial/'

@@ -39,7 +39,8 @@ Then restart AXIOM: press Ctrl+C where it runs, and start `scripts/dev.sh` again
 
 ## 3. Import a design for campaigns
 
-The numbers of the campaigns only appear in a design that has [fields for them](/docs/axiom/numbers/). SIPHON brings one,
+The numbers of the campaigns and the flow graph of the scenarios only appear in a design that has
+[fields for them](/docs/axiom/numbers/). SIPHON brings one,
 in English: on the page **AXIOM** choose **Download the design**. Then open **Designs** in AXIOM, choose **Import** and take
 the file, `security-buffor-social-engineering-report.tar.gz`. [This is the report it makes](https://axiom.securitybuffor.com/designs/#social-engineering).
 
@@ -60,13 +61,13 @@ From now on you see in AXIOM the campaigns that you may see in SIPHON, and nobod
 
 ## 5. Import the results
 
-Choose the engagement and its campaigns. The page lists what there is to import: the numbers of the campaigns, and a
-finding for everything that went wrong. *Read the text* shows a finding before it is in the project.
+Choose the engagement and its campaigns. The page lists what there is to import: the numbers of the campaigns, their
+scenarios, and a finding for everything that went wrong. *Read the text* shows a finding before it is in the project.
 
 If the page says that passwords still wait for a decision, decide on them in SIPHON first. Otherwise the report has
 numbers that may change.
 
-Choose **Import … findings and the numbers**. If results change later, open the tab again: the page says when the numbers
+Choose **Import … findings, the numbers and the scenarios**. If results change later, open the tab again: the page says when the numbers
 in the report are different, and replaces them if you want.
 
 ## 6. Finish the report
@@ -75,7 +76,9 @@ Choose **Open the report**. What is left is yours to write:
 
 - **The rating of each finding.** SIPHON gives none.
 - **The customer, the dates and the contacts.**
-- **The course of the campaign**, with screenshots of the email and of the pages.
+- **The screenshots.** The section **Course of the Campaign** has the flow graph already, and a place for a picture of the email
+  and of each page. [This is how they get in](/docs/axiom/import/#the-scenarios-and-their-screenshots).
+- **The introduction to the course of the campaign**: the story behind the email, and the signs that gave it away.
 - **Every "TODO"** in the text of the design.
 
 *Publish* lists everything that is still missing, shows a preview and makes the PDF.

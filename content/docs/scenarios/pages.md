@@ -45,6 +45,28 @@ A rule compares one field: it is empty, is filled in, is or contains a text, or 
 go to another page, are asked again with a message, or are finished. The first rule that fits counts. Passwords
 and one-time codes can only be empty or filled in.
 
+### Departments and positions
+
+A rule can also ask who somebody is. Under **Add rule**, choose **Department** or **Position** instead of a field:
+
+| Test | |
+|---|---|
+| **is** | One or more names from the lists of [people](/docs/campaigns/people/) of this company, such as "HR" and "IT" |
+| **contains** | A word that stands somewhere in it: "Director" also fits "HR Director" and "Deputy Director" |
+| **is empty**, **is filled in** | Whether the list says anything about it |
+
+Capital letters and extra spaces make no difference. Below the rule stands how many people of the company it fits. You can
+type a name that nobody has yet, for example in the library, where there is no company. A campaign says before the start
+when a rule fits nobody.
+
+The rule counts when somebody **sends the form** of the page, like every other rule. So the first page is the same for
+everybody. In **Preview** you choose the department and the position of the person who walks through the pages.
+
+The agent has to be [version 0.9 or newer](/docs/agents/updates/). SIPHON tells it only the department or the position, and
+only when a rule or a page of the campaign needs it.
+
+### The message
+
 The message appears in the element with the attribute `data-message`, which is hidden otherwise:
 
 ```html
@@ -55,7 +77,7 @@ Or put `{{ message }}` where you want it. Without either it stands at the beginn
 
 **Ways** beside **List** draws the pages with everything that leads from one to another. A page that nobody gets to is
 marked there and in the list. It stops no campaign. Click a page or a rule to open it. The order and the rules
-change in the list and on the page.
+change in the list and on the page. With the [design for AXIOM](/docs/axiom/import/) the same graph is drawn in the report.
 
 ## Placeholders
 
