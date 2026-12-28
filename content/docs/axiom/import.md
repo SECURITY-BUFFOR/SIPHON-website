@@ -11,88 +11,69 @@ with both programs on one computer.
 
 ## Set up
 
-You need an administrator of SIPHON and access to the server of AXIOM. AXIOM must be newer than 1.0.0:
-that version signs only a part of each request, and SIPHON refuses it.
+You need an administrator of SIPHON and access to the server of AXIOM. Update AXIOM first, with its
+`deploy/update.sh`: older ones do not read the key that is in the plugin.
 
-1. In SIPHON, open **AXIOM** in the menu for administrators and download the plugin.
-2. Unpack it on the server of AXIOM. For an AXIOM that `deploy/install.sh` set up:
-
-   ```sh
-   cd axiom/deploy && mkdir -p plugins && unzip siphon-for-axiom.zip -d plugins
-   ```
-
-   Then tell AXIOM about this folder, in a new file `deploy/docker-compose.override.yml`:
-
-   ```yaml
-   services:
-     axiom:
-       environment:
-         PLUGIN_DIRS: /app/plugins,/plugins
-       volumes:
-         - ./plugins:/plugins:ro
-     axiom-worker:
-       environment:
-         PLUGIN_DIRS: /app/plugins,/plugins
-       volumes:
-         - ./plugins:/plugins:ro
-   ```
-
-3. Switch it on, restart AXIOM and let it print the key of the plugin:
+1. In SIPHON, open **AXIOM** in the menu for administrators and choose **Download the plugin**.
+2. Copy the file to the server of AXIOM and unpack it in the folder of AXIOM:
 
    ```sh
-   docker compose up -d
-   docker compose exec axiom axiom plugin enable siphon
-   docker compose restart axiom axiom-worker
-   docker compose exec axiom axiom plugin secret siphon
+   unzip siphon-for-axiom.zip -d plugins
    ```
 
-4. Save the key in SIPHON, on the same page. As soon as somebody opens *SIPHON* in a project, the page
-   says when AXIOM called.
+   Now there is `plugins/siphon/plugin.toml`. If the server has no `unzip`: `apt install unzip`.
+3. Name the plugin in `deploy/app.env` there. The line holds every plugin that is to run and replaces the list on the
+   settings page of AXIOM, so keep the others that you use:
 
-**The address.** The plugin asks SIPHON at the address from `PUBLIC_URL`. If the server of AXIOM reaches
-SIPHON at another one, change `url` in `plugins/siphon/plugin.toml` and restart AXIOM. SIPHON must know
-the name in it: add it to `ALLOWED_HOSTS` in SIPHON's `deploy/app.env`, then run `docker compose up -d` in
-that folder.
+   ```sh
+   ENABLED_PLUGINS=scanimport,mdexport,siphon
+   ```
 
-**On two machines**, each behind a proxy, go on [below](/docs/axiom/import/#on-two-machines).
+4. Start AXIOM again:
 
-**SIPHON with [local certificates](/docs/setup/https/#local-certificates).** AXIOM must know the authority of SIPHON.
-In SIPHON's folder `deploy`, `docker compose exec -T siphon siphon local-ca > siphon-ca.pem` writes it into a
-file. Put that file beside `docker-compose.override.yml`.
+   ```sh
+   cd deploy && docker compose up -d
+   ```
 
-**Both on one machine, in Docker.** With the proxy that comes with SIPHON, go on
-[below](/docs/axiom/import/#both-on-one-machine-behind-the-proxy). Without it: `localhost` in a container is the container itself, so
-AXIOM has to join the network of SIPHON. There SIPHON is called `siphon`: add that name to `ALLOWED_HOSTS`, and use
-`https://siphon:8100/api/axiom` as the address, or `http://siphon:8100/api/axiom` when SIPHON runs without local
-certificates.
+That is all. As soon as somebody opens *SIPHON* in a project, the page in SIPHON says when AXIOM called.
 
-This is the whole `docker-compose.override.yml` for both cases together. Without local certificates leave out
-the three lines with `SSL_CERT` and `siphon-ca.pem`, and on different machines everything with `networks`:
+AXIOM asks SIPHON, never the other way round. So the machine of AXIOM has to reach SIPHON at the address that the page
+shows, which is `PUBLIC_URL` in `deploy/app.env` of SIPHON.
 
-```yaml
-services:
-  axiom:
-    environment:
-      PLUGIN_DIRS: /app/plugins,/plugins
-      SSL_CERT_FILE: /siphon-ca.pem
-      SSL_CERT_DIR: /etc/ssl/certs
-    volumes:
-      - ./plugins:/plugins:ro
-      - ./siphon-ca.pem:/siphon-ca.pem:ro
-    networks: [default, rendering, siphon]
-  axiom-worker:
-    environment:
-      PLUGIN_DIRS: /app/plugins,/plugins
-    volumes:
-      - ./plugins:/plugins:ro
-networks:
-  siphon:
-    name: siphon_default
-    external: true
-```
+### What is in the file
 
-`SSL_CERT_DIR` keeps the usual authorities: with `SSL_CERT_FILE` alone AXIOM would forget them. After a change,
-run `docker compose up -d`; after one in `plugin.toml`, `docker compose restart axiom axiom-worker`.
+`plugin.toml` holds three things that you otherwise had to set up by hand:
+
+- **The address of SIPHON**, `url`. If the server of AXIOM reaches SIPHON at another one, change it. SIPHON must know the
+  name in it: add it to `ALLOWED_HOSTS` in SIPHON's `deploy/app.env`, then run `docker compose up -d` in that folder.
+- **A key**, `secret`. AXIOM signs with it what it asks. Whoever has it can ask SIPHON the same, so give the file to nobody
+  else. SIPHON makes the key at the first download; later files have the same one, also for a second AXIOM.
+- **The fingerprint of SIPHON's certificate**, `pin`, unless the certificate comes from a public authority. With it AXIOM
+  trusts an example certificate, one from ADCS and [local certificates](/docs/setup/https/#local-certificates). It belongs to
+  the key of the certificate: after a renewal with a new key, download the plugin again.
+
+After a change in the file, run `docker compose restart axiom axiom-worker` in the folder `deploy` of AXIOM.
+
+**If somebody else got the file**, choose **Remove key** on the page **AXIOM** in SIPHON. From then on the old file is
+worth nothing. Download the plugin again and unpack it over the old one.
+
+**A key of your own** goes into `deploy/app.env` of SIPHON, as `AXIOM_PLUGIN_SECRET`: 64 digits and letters from a to f, for
+example from `openssl rand -hex 32`. Run `docker compose up -d` there before you download the plugin.
+
+### After an update of SIPHON
+
+Download the plugin again and unpack it over the old one (`unzip -o`). If you changed `url`, change it again. Then run
+`docker compose restart axiom axiom-worker` in the folder `deploy` of AXIOM. The key stays the same.
+
+### If you set it up in an earlier way
+
+An earlier version of this page had you write `deploy/docker-compose.override.yml` for AXIOM, with a folder
+`deploy/plugins`. That goes on working. To change to the way above:
+
+1. Delete the file, or only the parts `environment` and `volumes` in it if it also has `networks` or `extra_hosts` that you
+   need. As long as they are there, AXIOM reads the old folder and not the new one.
+2. Delete `deploy/plugins` of AXIOM, unless you keep other plugins there: move those to `plugins`.
+3. Follow the steps from the top. The key in SIPHON can stay as it is; the plugin brings it along.
 
 ### Both on one machine, behind the proxy
 
@@ -112,56 +93,35 @@ the two stay in networks of their own.
    Let's Encrypt set `AXIOM_LETSENCRYPT` instead.
 4. Run `docker compose up -d --wait` in `deploy/proxy`.
 
-The address in the plugin stays as it is. Unless the certificate of SIPHON comes from a public authority, go on
-[here](/docs/axiom/import/#when-the-certificate-of-siphon-is-not-from-a-public-authority).
+Then [set the plugin up](/docs/axiom/import/#set-up) as usual.
 
-### On two machines
+### Both on one machine, without the proxy
 
-SIPHON and AXIOM each have a proxy and a certificate of their own: `deploy/install.sh --proxy` sets them up in both. The
-address in the plugin stays as it is. AXIOM asks SIPHON, never the other way round, so only this has to work:
-
-- The machine of AXIOM reaches SIPHON under its name, on port 443.
-- AXIOM trusts the certificate of SIPHON. Unless it comes from a public authority, go on
-  [here](/docs/axiom/import/#when-the-certificate-of-siphon-is-not-from-a-public-authority).
-
-If no DNS server knows the name yet, as in a trial, tell the container of AXIOM. Its machine's own `/etc/hosts` does not
-help there. In `docker-compose.override.yml` of AXIOM, under `axiom:`
-
-```yaml
-    extra_hosts: ["siphon.example.com:192.0.2.10"]
-```
-
-### When the certificate of SIPHON is not from a public authority
-
-AXIOM has to know the authority. Copy its certificate from SIPHON into the folder `deploy` of AXIOM, as `siphon-ca.pem`:
-for an example `deploy/proxy/authority/authority.pem`, for ADCS the certificate of the root in Base 64. On two machines
-the examples come from two different authorities, and AXIOM needs the one of SIPHON. Never copy a file that ends in
-`.key`. Then this is the whole `docker-compose.override.yml` there:
+`localhost` in a container is the container itself, so AXIOM has to join the network of SIPHON. There SIPHON is called
+`siphon`: add that name to `ALLOWED_HOSTS` of SIPHON, and use `https://siphon:8100/api/axiom` as `url` in `plugin.toml`, or
+`http://siphon:8100/api/axiom` when SIPHON runs without local certificates. Joining the network takes a new file
+`deploy/docker-compose.override.yml` of AXIOM:
 
 ```yaml
 services:
   axiom:
-    environment:
-      PLUGIN_DIRS: /app/plugins,/plugins
-      SSL_CERT_FILE: /siphon-ca.pem
-      SSL_CERT_DIR: /etc/ssl/certs
-    volumes:
-      - ./plugins:/plugins:ro
-      - ./siphon-ca.pem:/siphon-ca.pem:ro
-  axiom-worker:
-    environment:
-      PLUGIN_DIRS: /app/plugins,/plugins
-    volumes:
-      - ./plugins:/plugins:ro
+    networks: [default, rendering, siphon]
+networks:
+  siphon:
+    name: siphon_default
+    external: true
 ```
 
-`SSL_CERT_DIR` keeps all other authorities that AXIOM trusts. Then run `docker compose up -d` in the folder `deploy` of
-AXIOM.
+### When no DNS server knows the name of SIPHON
 
-### After an update of SIPHON
+As in a trial: tell the container of AXIOM, because the `/etc/hosts` of its machine does not help there. In a new file
+`deploy/docker-compose.override.yml` of AXIOM:
 
-Download the plugin again and unpack it over the old one. If you changed `url`,
-change it again. Then restart AXIOM. The key stays the same.
+```yaml
+services:
+  axiom:
+    extra_hosts: ["siphon.example.com:192.0.2.10"]
+```
 
 ## Use it
 
@@ -218,8 +178,9 @@ The page **AXIOM** in SIPHON shows why the last request was refused, until one s
 
 | In AXIOM | |
 |---|---|
-| "SIPHON cannot be reached" | AXIOM gets no answer from the address in `plugin.toml`. The log of AXIOM says why: `docker compose logs axiom`. With local certificates, AXIOM must know the authority. |
-| "SIPHON is not set up for this AXIOM yet" | There is no key in SIPHON. |
-| "SIPHON does not know this AXIOM" | The key is another one. It changes when the `SECRET_KEY` of AXIOM changes. |
+| There is no tab *SIPHON* | `docker compose logs axiom` says "ENABLED_PLUGINS names …" when AXIOM does not find the plugin or may not read it. Otherwise the name is missing in `ENABLED_PLUGINS`, or AXIOM was not started again with `docker compose up -d`. `docker compose restart` does not read `app.env` again. |
+| "SIPHON cannot be reached" | AXIOM gets no answer from the address in `plugin.toml`. The log of AXIOM says why: `docker compose logs axiom`. If it is about the certificate, download the plugin again: SIPHON may have a new one. If `plugin.toml` has no line `pin` although the certificate is not from a public authority, SIPHON could not open its own address when you downloaded the file: its log says why. |
+| "SIPHON is not set up for this AXIOM yet" | There is no key in SIPHON. Download the plugin again. |
+| "SIPHON does not know this AXIOM" | The key is another one. Download the plugin again and unpack it over the old one. If that does not help, update AXIOM: an old one does not read the key in the file. |
 | "The clock of AXIOM is …" | Requests are valid for 5 minutes. Let both servers set their clocks by themselves (NTP). |
 | "This AXIOM is too old" | Update AXIOM. |
