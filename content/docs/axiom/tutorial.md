@@ -39,8 +39,9 @@ Then restart AXIOM: press Ctrl+C where it runs, and start `scripts/dev.sh` again
 
 ## 3. Import a design for campaigns
 
-The numbers of the campaigns only appear in a design that has [fields for them](/docs/axiom/numbers/). In AXIOM
-open **Designs**, choose **Import** and take the file of the design, a `.tar.gz`.
+The numbers of the campaigns only appear in a design that has [fields for them](/docs/axiom/numbers/). SIPHON brings one,
+in English: on the page **AXIOM** choose **Download the design**. Then open **Designs** in AXIOM, choose **Import** and take
+the file, `security-buffor-social-engineering-report.tar.gz`. [This is the report it makes](https://axiom.securitybuffor.com/designs/#social-engineering).
 
 Without such a design you can go on, too. Then only the findings are imported.
 

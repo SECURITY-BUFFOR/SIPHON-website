@@ -4,8 +4,9 @@ weight = 390
 description = "Report fields that take the numbers of campaigns."
 +++
 
-A design can have fields for the numbers of the campaigns, and show them as tables or charts. SIPHON fills every
-report field with one of these ids:
+A design can have fields for the numbers of the campaigns, and show them as tables or charts. The design on the page **AXIOM** in
+SIPHON has all of them: [see the report](https://axiom.securitybuffor.com/designs/#social-engineering), and change it to suit you. For a design of
+your own: SIPHON fills every report field with one of these ids:
 
 | Field | Type | |
 |---|---|---|

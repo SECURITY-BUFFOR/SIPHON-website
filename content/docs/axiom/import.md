@@ -37,6 +37,10 @@ You need an administrator of SIPHON and access to the server of AXIOM. Update AX
 
 That is all. As soon as somebody opens *SIPHON* in a project, the page in SIPHON says when AXIOM called.
 
+For a report with the numbers of the campaigns, also choose **Download the design** on that page, and import the file in AXIOM under
+**Designs**. It is a [finished report for phishing campaigns](https://axiom.securitybuffor.com/designs/#social-engineering), in English. You can
+use a design of your own as well, [with fields for the numbers](/docs/axiom/numbers/) or without.
+
 AXIOM asks SIPHON, never the other way round. So the machine of AXIOM has to reach SIPHON at the address that the page
 shows, which is `PUBLIC_URL` in `deploy/app.env` of SIPHON.
 
