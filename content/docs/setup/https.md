@@ -141,13 +141,13 @@ after that. Later certificates from Let's Encrypt change nothing for them.
 
 ### Update or stop it
 
-`deploy/update.sh` updates SIPHON and leaves the proxy alone. For a new version of Caddy, in `deploy/proxy`:
+`deploy/update.sh` updates SIPHON and starts the proxy anew with it. For a new version of Caddy, in `deploy/proxy`:
 
 ```sh
 docker compose pull && docker compose up -d --force-recreate --wait
 ```
 
-Run the second command also when an update of SIPHON changed something in `deploy/proxy`. `docker compose down` there stops the proxy. Do that before `docker compose down` in `deploy`, because both use the
+`docker compose down` there stops the proxy. Do that before `docker compose down` in `deploy`, because both use the
 same network.
 
 The same proxy can serve AXIOM, see [Import into AXIOM](/docs/axiom/import/#both-on-one-machine-behind-the-proxy).
