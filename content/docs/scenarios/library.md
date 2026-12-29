@@ -47,7 +47,9 @@ and some other files, so it names those that you should look at.
 If somebody changes the scenario meanwhile, nothing is saved and you get the list again.
 
 People, answers, senders, web addresses, dates and import reports are never copied. The names of services are left out,
-and so is the address after the last page when it names the client.
+and so is the address after the last page when it names the client. Rules about
+[departments and positions](/docs/scenarios/pages/#departments-and-positions) stay with the company, too. SIPHON lists them
+before you save.
 
 ## Files
 

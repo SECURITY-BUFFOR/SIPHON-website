@@ -47,7 +47,8 @@ and one-time codes can only be empty or filled in.
 
 ### Departments and positions
 
-A rule can also ask who somebody is. Under **Add rule**, choose **Department** or **Position** instead of a field:
+In a scenario of a company, a rule can also ask who somebody is. Under **Add rule**, choose **Department** or **Position**
+instead of a field:
 
 | Test | |
 |---|---|
@@ -55,9 +56,16 @@ A rule can also ask who somebody is. Under **Add rule**, choose **Department** o
 | **contains** | A word that stands somewhere in it: "Director" also fits "HR Director" and "Deputy Director" |
 | **is empty**, **is filled in** | Whether the list says anything about it |
 
-Capital letters and extra spaces make no difference. Below the rule stands how many people of the company it fits. You can
-type a name that nobody has yet, for example in the library, where there is no company. A campaign says before the start
-when a rule fits nobody.
+For **is**, press **Choose departments** or **Choose positions**. A company can have thousands of them, so the list has a
+filter: it finds every word that you type, wherever it stands and also without accents, so "ksiegowy" finds "Księgowy".
+**Select all** takes everything that the filter shows. A rule can have up to 100 names. For more, use **contains**. You can
+also add a name that nobody has yet.
+
+Capital letters and extra spaces make no difference. Below the rule stands how many people of the company it fits. A
+campaign says before the start when a rule fits nobody.
+
+The [library](/docs/scenarios/library/) has no such rules, because there is no company whose people they could be about. When
+you save a scenario to the library or as a file, these rules stay with the company, and SIPHON shows you which ones.
 
 The rule counts when somebody **sends the form** of the page, like every other rule. So the first page is the same for
 everybody. In **Preview** you choose the department and the position of the person who walks through the pages.
