@@ -31,6 +31,10 @@ Do not run the last two at the same time: Chromium drops its connections when a 
 Raise `version` in `Cargo.toml` before you push to `main`. Servers compare it with their own once a day; without a higher
 number nobody is told about the update.
 
+Say in `CHANGELOG.md` what is new, under that version. The rest happens by itself: when `main` has a higher version than the
+last release, GitHub runs the tests, builds the images for amd64 and arm64, puts them on `ghcr.io/security-buffor` and makes a
+release with a tag, the agents and what the installer needs. It stops when a test fails or the changelog does not mention the version.
+
 ## Layout
 
 | Folder | |

@@ -32,7 +32,7 @@ starts everything and creates the account.
 |---|---|
 | `--host siphon.your-company.com` | The name under which people open SIPHON, instead of being asked for it. |
 | `--port 127.0.0.1:8100` | Where SIPHON listens. Keep it on `127.0.0.1` when the proxy runs on the same machine. |
-| `--image registry.example.com/siphon:1.0.0` | Use an image you built elsewhere instead of building one here. |
+| `--image ghcr.io/security-buffor/siphon:0.11.0` | Use a [ready-made image](https://github.com/SECURITY-BUFFOR/SIPHON/releases) or one of your own instead of building it here. |
 | `--proxy` | Set up the [HTTPS proxy](/docs/setup/https/#the-proxy-that-comes-with-siphon), too. Leave it out for your own. |
 | `--local` | SIPHON answers HTTPS itself, see [Local certificates](/docs/setup/https/#local-certificates). No proxy is needed. |
 | `--no-tls` | For trying SIPHON out without HTTPS. Never with real data. |

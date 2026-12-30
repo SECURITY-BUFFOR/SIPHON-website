@@ -7,13 +7,15 @@ description = "Update SIPHON to a new version."
 One script does the whole update. Run it on the server, in the folder of SIPHON:
 
 ```sh
-deploy/update.sh                                              # installed from source
-deploy/update.sh --image registry.example.com/siphon:1.1.0    # installed from an image
+deploy/update.sh                                                 # installed from source
+deploy/update.sh --image ghcr.io/security-buffor/siphon:0.11.0    # installed from an image
 ```
 
 The script makes a backup first and checks SIPHON afterwards. From source, it gets the new version with `git pull`; when
 the branch has no remote, it builds the source as it is in the folder. There is no way back to an older version
 except [restoring](/docs/setup/backups/) that backup into a new installation of the older version.
+
+The [changelog](https://github.com/SECURITY-BUFFOR/SIPHON/blob/main/CHANGELOG.md) says what is new.
 
 After an update:
 
