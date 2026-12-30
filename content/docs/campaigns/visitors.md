@@ -84,12 +84,13 @@ probably trying links out. The operators of the company get a hint then, once a 
 Links cannot be guessed: each one contains a random number of 128 bits.
 
 Whoever has no valid link gets 60 answers a minute. People with a link are not slowed down by that, even if
-they come from the same address.
+they come from the same address, and what their browsers ask for by themselves does not use up the 60.
 
 ## What protects the pages by itself
 
 - What people type goes only to the agent. Neither a form nor a script that you put back can send it to
   another website. A script could still open another website, so read it before you put it back.
 - Other websites cannot show the pages in a frame.
-- One address can hold at most half of the agent's connections, so there is room for others.
+- One address can hold at most half of the agent's connections, so there is room for others. When all places
+  are taken, connections on which nobody asks for anything make room for new visitors.
 - Search engines are told not to list the pages, and other websites do not learn the link.

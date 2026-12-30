@@ -19,7 +19,7 @@ A company is the client whose staff is tested. Its tabs hold everything that bel
 | Members | [Who may do what](/docs/setup/users/#roles-in-a-company) |
 | Settings | Name, logo, colour, time zone, and the address to which staff report emails |
 
-**Members** and **Settings** are for administrators.
+**Members** and **Settings** are for managers of the company and for administrators.
 
 ## The engagement
 

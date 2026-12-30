@@ -6,29 +6,36 @@ description = "Accounts, what the roles in a company allow, and administrator mo
 
 ## Accounts
 
-Administrators manage accounts under **Users**. An account has two permissions for all of SIPHON:
+Administrators manage accounts under **Users**. An account can have three permissions for all of SIPHON:
 
 | Permission | |
 |---|---|
 | Administrator | Accounts, companies, agents, settings and backups |
+| Manager | Creates companies and becomes the manager of each. Sees no other company without a role in it |
 | Library editor | Changes the [library](/docs/scenarios/library/) of scenarios for all companies |
 
-An administrator works like everybody else until they choose **Switch on administrator mode** in the menu with their initials.
-SIPHON asks them to confirm that it is them.
+An administrator works like everybody else until they press **Administrator mode** in the bar at the top. SIPHON asks them to
+confirm that it is them. The button is orange while the mode is on; press it again to switch it off.
 
 ## Roles in a company
 
-Everything else depends on the role in each company. An administrator gives roles under **Companies → the company →
-Members**. One person can have several.
+Everything else depends on the role in each company. Managers of the company and administrators give roles under
+**Companies → the company → Members**. One person can have several.
 
 | Role | |
 |---|---|
+| Manager | Changes the settings of the company and says who has which role. Sees what viewers see |
 | Operator | Prepares and runs engagements: people, senders, scenarios and campaigns |
 | Reviewer | Sees captured data, passwords too, and [decides which passwords were real](/docs/results/passwords/) |
 | Viewer | Sees results with usernames and answers. Of a password only the first and last character and the length |
 
 - Somebody without a role in a company does not see it, not even an administrator.
 - Everybody with a role can stop an engagement.
+- Managers can give themselves other roles, too, for example **Operator** to run campaigns on their own. The audit log keeps
+  every change of roles. They cannot give up the role **Manager** themselves, so that no company is left without one: another
+  manager or an administrator takes it from them.
+- To add somebody, managers type at least two letters of the name of an account. They see names, no addresses. Only
+  administrators create accounts, and only they delete companies and engagements.
 - A client's own staff can get accounts as viewers or reviewers for their company.
 
 ## Second factor

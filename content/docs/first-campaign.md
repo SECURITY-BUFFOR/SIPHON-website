@@ -9,7 +9,7 @@ This goes the whole way once, with yourself as the only recipient. You need a SI
 
 ## 1. Set up an agent
 
-1. Open the menu with your initials and choose **Switch on administrator mode**.
+1. Press **Administrator mode** in the bar at the top.
 2. Open **Agents → New agent**. SIPHON shows a command.
 3. Run it on the machine that is to serve the pages, then start the agent there with `sudo siphon-agent run`.
 
