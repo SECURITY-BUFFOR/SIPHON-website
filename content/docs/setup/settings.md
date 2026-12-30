@@ -21,6 +21,8 @@ Most installations need to change nothing. These are the settings:
 | `LOCAL_TLS` | `true`: SIPHON answers HTTPS itself, see [Local certificates](/docs/setup/https/#local-certificates) |
 | `DATABASE_URL` | Where PostgreSQL is |
 | `BACKUP_KEEP` | How many [backups](/docs/setup/backups/) are kept, 30 if nothing is set |
+| `UPDATE_CHECK` | `false`: SIPHON does not ask GitHub for [new versions](/docs/setup/updates/#when-a-new-version-is-out) |
+| `UPDATE_CHECK_URL` | Where it reads the newest version, if you update from a copy of the source of your own: the address of the `Cargo.toml` there |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USE_TLS`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | The mail server for resetting passwords of accounts. Campaigns have [senders of their own](/docs/campaigns/senders/) |
 | `MICROSOFT_LOGIN_URL`, `MICROSOFT_MAIL_HOST` | Only for [mailboxes](/docs/campaigns/reported-emails/) in the national clouds of Microsoft |
 | `SECRET_KEY`, `ENCRYPTION_KEYS`, `DEFAULT_ENCRYPTION_KEY_ID`, `BACKUP_KEY` | Secrets. The installation makes them. Without them nobody can read the data or a backup |

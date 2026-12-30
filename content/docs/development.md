@@ -26,6 +26,11 @@ app and runs the server. `scripts/dev.sh --web` builds the web app again.
 
 Do not run the last two at the same time: Chromium drops its connections when a container starts.
 
+## Release
+
+Raise `version` in `Cargo.toml` before you push to `main`. Servers compare it with their own once a day; without a higher
+number nobody is told about the update.
+
 ## Layout
 
 | Folder | |
