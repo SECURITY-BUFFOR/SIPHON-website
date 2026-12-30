@@ -1,7 +1,7 @@
 +++
 title = 'The library'
 weight = 210
-description = "Scenarios for all companies: use one, save one, exchange them as files."
+description = "Scenarios for all companies: find one by its tags, use it, save one, exchange them as files."
 +++
 
 The library holds scenarios for all companies. Whoever uses one works on a copy: what you change for a client
@@ -13,6 +13,19 @@ somebody one under **Users**, and can change the library in administrator mode.
 
 It begins with one example: a questionnaire, a sign-in page, an explanation, and the email that leads there. You can
 change or delete it like any other entry. It does not come back.
+
+## Tags
+
+Tags sort scenarios, in the library and in each company. Choose them when you make a scenario, or later under
+**··· → Edit details**. SIPHON offers common ones, such as Awareness, Phishing, Spear phishing and Survey, and those that
+are already in use. For one of your own, type it and press Enter. Upper and lower case make no difference, so *phishing* does
+not become a second tag beside *Phishing*. A scenario can have 20 tags with up to 40 characters each.
+
+Above both lists you can filter by tags. With more than one, a scenario has to have all of them. A click on a tag in the
+list does the same, and a second click takes it back.
+
+Copies, campaigns and files keep the tags of their scenario. A company sees only tags of its own scenarios, and the library
+only its own.
 
 ## Use a scenario
 
@@ -38,7 +51,7 @@ Before anything leaves a company, SIPHON lists where it still names the client:
 - its web addresses and support address, the addresses its emails come from, and the names of its services;
 - the names and contacts of the people who approve its tests or help in an emergency.
 
-It looks in the email, the pages, their styles and files, in rules and in the names of fields. It does not look for other
+It looks in the email, the pages, their styles and files, in rules, in tags and in the names of fields. It does not look for other
 people: read the texts for names of staff.
 
 On request, `{{ company.name }}` takes the place of the name in the copy. Everything else on the list is yours to
