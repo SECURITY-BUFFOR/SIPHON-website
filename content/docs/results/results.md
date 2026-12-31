@@ -25,6 +25,10 @@ Whoever did something on a page also counts as clicked, opened and sent, even if
 something else.
 **Departments** shows the same for each department, those with the highest share of given passwords first.
 
+If the email had a QR code or [attachments](/docs/scenarios/attachments/), the page also says how many people scanned the code, opened each
+file and used its link. Files cannot always tell that somebody opened them, so these numbers are
+[lower limits](/docs/scenarios/attachments/#attachments).
+
 ## How fast
 
 SIPHON can say how long it took:
@@ -58,17 +62,17 @@ where, and what they answered. A password appears there only as the number of at
 
 ## What is left out
 
-Mail servers and security programs open links to check them, often seconds after the email arrived. SIPHON shows
-them the same page as everybody, marks what they did, and does not count it as a person. **Left out** says how much
+Mail servers and security programs open links to check them, often seconds after the email arrived. They open
+attachments, too. SIPHON shows them the same page as everybody, marks what they did, and does not count it as a person. **Left out** says how much
 that was. Whoever sends a form, types or moves the mouse on a page is a person, whatever their program says.
 
 | Mark | Why |
 |---|---|
 | Automatic: *name of a program* | It says itself that it is a program, or is known as one |
-| Automatic: … seconds after the email | A page opened within 30 seconds, or the picture within 5, without any sign of a person. It does not matter whether the clock of the agent is right. |
+| Automatic: … seconds after the email | A page or an attachment opened within 30 seconds, or the picture in the email within 5, without any sign of a person. It does not matter whether the clock of the agent is right. |
 | Automatic: several pages in one moment | Nobody reads that fast |
 | Automatic: asked only whether the page is there | Browsers of people do not do that |
-| Maybe passed on | Another browser in another network than the first one. It can be the phone of the same person, so it counts for them. |
+| Maybe passed on | Another browser in another network than the first one. It can be the phone of the same person, so it counts for them. A phone that scanned a QR code is never marked so. |
 
 **Not let in** are people who came from where the engagement [lets nobody in](/docs/campaigns/visitors/). They do not count as
 clicked.

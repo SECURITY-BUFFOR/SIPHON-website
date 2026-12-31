@@ -24,7 +24,7 @@ keeps who saved what.
 | Summary | The campaign, its numbers and how fast people were |
 | Departments, Services, Pages, Choices | How many people did what. **Pages** also has how often each was opened and its form sent |
 | Automatic visits | Which programs opened links, why they do not count, how often and when |
-| People | A row for each person: the email, each step with its time, the furthest page, how many forms they sent |
+| People | A row for each person: the email, each step with its time, the furthest page, how many forms they sent. If the email had them, also who scanned a QR code and which attachments they opened |
 | Forms | A row for each form that somebody sent, with a column for each question, and from where it came: IP address, country, program and the whole user agent |
 | Answers | A row for each answer |
 | Passwords | A row for each password: service, username, first and last character, length, verdict |

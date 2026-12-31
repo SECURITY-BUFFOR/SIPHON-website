@@ -52,7 +52,8 @@ is recorded, and what somebody types there is not even read. Your own test links
 
 **Try an address** says whether people can open the pages from there.
 
-Think of phones and home offices before you set a rule: they are in other networks than the office.
+Think of phones and home offices before you set a rule: they are in other networks than the office. Whoever scans a
+[QR code](/docs/scenarios/attachments/) does it with a phone, so with such a rule SIPHON warns before a campaign that has one.
 Countries are not exact. Some addresses are listed in the wrong country, and a VPN moves people elsewhere.
 
 The agent has to see people's own addresses. Behind a load balancer or another proxy everybody seems to come

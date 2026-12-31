@@ -16,6 +16,9 @@ text = 'For authorized tests only. SIPHON asks for the signed authorization, the
   name = 'Scenarios'
   text = 'An email and the pages behind its link: a questionnaire, then a sign-in, then an explanation, or any other order. Rules lead people on by what they answered, or by their department and position. A library keeps scenarios for all your clients.'
 [[features]]
+  name = 'QR codes and attachments'
+  text = 'Everybody gets a QR code or a file of their own: Word, Excel, PowerPoint, PDF, web page or calendar invitation. SIPHON shows who scanned or opened it.'
+[[features]]
   name = 'Page editor'
   text = 'Import a web page and change it by clicking on it, or in its HTML, styles and scripts. Keep parts of it as blocks for other pages.'
 [[features]]

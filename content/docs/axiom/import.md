@@ -143,6 +143,7 @@ see only those. You end the connection on either side.
 | Tag | Finding | Offered when |
 |---|---|---|
 | `siphon:clicked` | Employees opened the link in a forged email | somebody opened it |
+| `siphon:attachment` | Employees opened the attachment of a forged email | somebody opened one, or used its link or QR code |
 | `siphon:service` | Employees gave their password for a service, one finding for each | somebody typed one; chosen only if one is real, or if nobody knows (yet) |
 | `siphon:codes` | One-time codes were given to a forged page | somebody typed one |
 | `siphon:reuse` | The same password is used for several services | it was real for two services of one person, and enough people gave a real one ([see below](/docs/axiom/import/#what-axiom-gets)) |
@@ -167,7 +168,7 @@ see only those. You end the connection on either side.
 ### The scenarios and their screenshots
 
 If the design has the field [`siphon_scenarios`](/docs/axiom/numbers/), the page offers **Scenarios with their flow graph**.
-For each scenario AXIOM gets the sender, the subject, the web address, the pages with their fields, and the rules between
+For each scenario AXIOM gets the sender, the subject, the names of the attachments, the web address, the pages with their fields, and the rules between
 them. The design from SIPHON draws the same graph from it as **Ways** in SIPHON, and lists what was stored of each field.
 Campaigns that went the same way share one scenario.
 
@@ -191,7 +192,7 @@ there is nothing about a single person in it:
   something about one person. A campaign in which only a few did can be left out.
 
 What it does get: the names of companies, engagements, campaigns, services, larger departments and the
-questions of forms, and the numbers. Of each scenario it gets the sender, the subject, the web address, the names of the
+questions of forms, and the numbers. Of each scenario it gets the sender, the subject, the names of the attachments, the web address, the names of the
 pages and the rules, with the departments, positions and texts that you wrote into them. What a rule compares a username with
 is left out. A finding stays in AXIOM when its engagement is deleted in SIPHON.
 

@@ -16,6 +16,7 @@ An older agent stays connected, so a stop reaches it. It serves only what it can
 | 0.3 to 0.5 | As 0.6. Where a page [does not collect passwords](/docs/scenarios/fields/#without-collecting-passwords), it keeps nothing of them, not even the length |
 | 0.6 | As 0.7, but shows "Not found" where everybody without a link gets a [custom answer](/docs/campaigns/visitors/#a-custom-answer) |
 | 0.7 and 0.8 | Serve everything, except campaigns with rules about [departments and positions](/docs/scenarios/pages/#departments-and-positions). Those cannot start, and a running campaign gets no such rule |
+| 0.9 to 0.11 | Serve everything, except campaigns whose email has a [QR code or attachments](/docs/scenarios/attachments/). Those cannot start |
 
 ## When SIPHON gets another certificate
 

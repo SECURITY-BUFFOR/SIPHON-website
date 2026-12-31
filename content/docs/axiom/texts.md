@@ -33,6 +33,7 @@ Some are only in one kind of finding:
 
 | Placeholder | |
 |---|---|
+| `%attachments%` | Names of the files that came with the emails |
 | `%service%` | Name of the service |
 | `%services%` | Names of the services with the same password |
 | `%questions%` | What the forms asked |
@@ -40,10 +41,10 @@ Some are only in one kind of finding:
 | `%first_report%` | Time from the first email to the first report |
 | `%before_report%` | People who gave a password before the first report |
 
-`%service%` belongs to `siphon:service`, `%services%` to `siphon:reuse`, `%questions%` to `siphon:data`, and
+`%attachments%` belongs to `siphon:attachment`, `%service%` to `siphon:service`, `%services%` to `siphon:reuse`, `%questions%` to `siphon:data`, and
 the last three to `siphon:reporting`.
 
-`%table%` and `%departments%` are tables, `%services%` and `%questions%` are lists. In a field for longer text
+`%table%` and `%departments%` are tables, `%attachments%`, `%services%` and `%questions%` are lists. In a field for longer text
 they need an empty line before them. In a field of one line a list becomes "one, two, three", and a table has
 no room. A placeholder that SIPHON does not know stays in the text, and the tab says so before anything is
 created. For a title or affected components that you leave empty, SIPHON's own are used. Into other empty

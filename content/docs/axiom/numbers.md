@@ -17,7 +17,7 @@ your own: SIPHON fills every report field with one of these ids:
 | `siphon_scenarios` | list of objects | The email, the pages and the rules of each scenario, for a graph and for screenshots |
 
 Give it the fields that you need from the tables below. SIPHON leaves out what the design does not have. Require only
-those that always have a value: `ended`, `reported`, `first_password`, `first_report` and `before_report` can be empty,
+those that always have a value: `ended`, `scanned`, `attachment`, `reported`, `first_password`, `first_report` and `before_report` can be empty,
 and so can `siphon_services` and `siphon_departments`.
 
 `siphon_people`:
@@ -26,6 +26,8 @@ and so can `siphon_services` and `siphon_departments`.
 |---|---|---|
 | `sent` | number | People who were sent an email |
 | `clicked` | number | People who opened the link |
+| `scanned` | number | People who scanned a QR code. Empty if there was none |
+| `attachment` | number | People who opened an attachment. Empty if there was none |
 | `answered` | number | People who sent a form without a password |
 | `codes` | number | People who gave a one-time code |
 | `gave` | number | People who gave a password |
@@ -43,6 +45,8 @@ and so can `siphon_services` and `siphon_departments`.
 | `ended` | date | Its last day. Empty while it is running |
 | `sent` | number | People who were sent an email |
 | `clicked` | number | People who opened the link |
+| `scanned` | number | People who scanned a QR code. Empty if there was none |
+| `attachment` | number | People who opened an attachment. Empty if there was none |
 | `answered` | number | People who sent a form without a password |
 | `codes` | number | People who gave a one-time code |
 | `gave` | number | People who gave a password |
@@ -76,6 +80,7 @@ and so can `siphon_services` and `siphon_departments`.
 | `name` | string | Names of the campaigns that went like this |
 | `sender` | string | Name and address from which the email came |
 | `subject` | string | Subject of the email. What was different for each person stands in brackets |
+| `attachments` | string | Names of the files that came with the email |
 | `address` | string | Web address of the pages |
 | `email_screenshot` | markdown | Place for a picture of the email. An import leaves it as it is |
 | `pages` | list | The pages that people could get to, in their order |

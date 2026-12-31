@@ -59,7 +59,7 @@ says "Stop not confirmed". Run `sudo siphon-agent stop` on the machine if it can
 ```sh
 docker run --name agent -v siphon-agent:/var/lib/siphon-agent --network host --user root \
   -e SIPHON_SERVER=https://siphon.example.com -e SIPHON_CODE=<code> -e SIPHON_PIN=<key> \
-  ghcr.io/security-buffor/siphon-agent:0.11.0
+  ghcr.io/security-buffor/siphon-agent:0.12.0
 ```
 
 Take the version that your server has. To build the image yourself, run `docker build --target agent -t siphon-agent .` in the
