@@ -78,6 +78,7 @@ Some things depend on the kind of file:
 - **Excel** keeps texts in rows and columns. The QR code and pictures can stand anywhere.
 - **PowerPoint** makes a slide of every page.
 - The fonts are Arial, Calibri, Times New Roman and Courier New, because every computer with Office has them.
+- A table can have up to 26 columns.
 - Word can break lines a little differently from the editor. Look at a sample before you start.
 
 **To correct** says what would go wrong. A PDF with neither a link nor a QR code is an example: nobody would know whether it was opened.
@@ -96,7 +97,8 @@ makes a copy for everybody:
 SIPHON adds what tells that somebody opened the file, where the program allows it. You need nothing for that. In a PDF it changes only
 the links that lead to `{{ link }}`.
 
-Files of your own and the pictures of the email can have up to 5 MB together.
+Files of your own and the pictures of the email can have up to 5 MB together. The finished email with all its attachments can have up to
+10 MB, because many mail servers refuse larger ones. Every attachment has its own copy of the pictures in it.
 
 ### What the files do, and what they never do
 
@@ -104,8 +106,8 @@ A file from SIPHON loads one invisible picture from the agent, and opens a link 
 computer, starts nothing and reads nothing there.
 
 That goes for files of your own, too. SIPHON refuses those that could do more: files with macros (`.docm`, `.xlsm`, `.pptm`), ActiveX
-controls or files of other programs in them, workbooks that load data from elsewhere, PDFs and web pages with scripts, and everything that
-is protected with a password. The message says what to take out.
+controls or files of other programs in them, workbooks that load data from elsewhere, PDFs, web pages and drawings with scripts, links to
+programs or to folders in the network, and everything that is protected with a password. The message says what to take out.
 
 ## In the results
 
