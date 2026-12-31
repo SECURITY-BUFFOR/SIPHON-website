@@ -23,6 +23,18 @@ always confirm it with single sign-on.
 
 When an administrator sets a new password for somebody else, they choose another one when they sign in.
 
+### Second factors
+
+Everybody sets up their own in the menu of their account, under **Security and sign-in**: an authenticator app or a security
+key. After that, **Backup codes** gives them ten codes for the day when they do not have it with them. Each works once, and new
+codes replace the old ones. Codes alone are no second factor: whoever takes away their last app or key loses the codes, too.
+
+### Single sign-on
+
+Administrators link accounts to what the identity provider sends about somebody, usually the email address. When it says that
+an address is not verified (`email_verified`), nobody is signed in with it. Some providers never say it. To let in only addresses that are
+verified for certain, add `"require_email_verified": true` to the provider.
+
 ## Roles in a company
 
 Everything else depends on the role in each company. Managers of the company and administrators give roles under

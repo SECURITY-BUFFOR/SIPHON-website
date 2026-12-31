@@ -98,7 +98,8 @@ SIPHON adds what tells that somebody opened the file, where the program allows i
 the links that lead to `{{ link }}`.
 
 Files of your own and the pictures of the email can have up to 5 MB together. The finished email with all its attachments can have up to
-10 MB, because many mail servers refuse larger ones. Every attachment has its own copy of the pictures in it.
+10 MB, because many mail servers refuse larger ones. Every attachment has its own copy of the pictures in it. SIPHON checks this when
+you save the email, replace a picture or import another email, and once more before a campaign starts.
 
 ### What the files do, and what they never do
 
@@ -106,8 +107,10 @@ A file from SIPHON loads one invisible picture from the agent, and opens a link 
 computer, starts nothing and reads nothing there.
 
 That goes for files of your own, too. SIPHON refuses those that could do more: files with macros (`.docm`, `.xlsm`, `.pptm`), ActiveX
-controls or files of other programs in them, workbooks that load data from elsewhere, PDFs, web pages and drawings with scripts, links to
-programs or to folders in the network, and everything that is protected with a password. The message says what to take out.
+controls or files of other programs in them, workbooks and mail merges that load data from elsewhere, PDFs, web pages and drawings with
+scripts, PDFs and web pages that open something by themselves, and everything that is protected with a password. Links, also those of
+`HYPERLINK` formulas, may lead to the web, to an email address, to a telephone number or to a place in the file itself, and not to
+programs, other files or folders in the network. The message says what to take out.
 
 ## In the results
 

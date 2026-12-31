@@ -14,7 +14,8 @@ relay, or an account at a provider that delivers to them.
 | **Emails per minute** | As fast as a campaign may send. Ask the client what their server and filters bear. |
 
 **··· → Check the sign-in** connects and signs in without sending anything. The password is stored encrypted
-and never shown again. When you change the server, type it once more.
+and never shown again. When you change the server, its port or the certificate of the authority, or switch the encryption off,
+type it once more: otherwise somebody else could have it sent to a server of their own.
 
 Emails often end in a spam filter. Agree with the client on what they allow: the address of the mail server, the
 domain of the sender, or the [engagement header](/docs/campaigns/senders/#headers).
