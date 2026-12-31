@@ -27,8 +27,9 @@ get there. SIPHON warns you before the start.
 
 ## Attachments
 
-In the editor of the email, under **Attachments**: **Add an attachment**. Choose the kind of file, write its heading and text, and
-say what its link is called and whether it shows a QR code and the logo of the company. An email can have up to five.
+In the editor of the email, under **Attachments**: **Add an attachment**. Choose the kind of file and what it begins with: a letter, an
+invoice, a notice with a QR code, a voucher or an almost empty page. **Add and design** opens it in an editor of its own. An email can have
+up to five.
 
 **Not every file can tell that somebody opened it.** That depends on the program, not on SIPHON:
 
@@ -43,13 +44,43 @@ say what its link is called and whether it shows a QR code and the logo of the c
 So the number of those who opened a file is a lower limit. Whoever uses the link in a file or scans its code has opened it, and counts
 so. Other programs than those of Microsoft can behave differently.
 
-These can stand in the name, the heading and the text: `{{ first_name }}`, `{{ last_name }}`, `{{ company.name }}` and the
-[others of the email](/docs/scenarios/emails/). In the text, `{{ link }}` is the address of the pages. A calendar invitation is for a time
-that you choose, so many working days after the email, in the time zone of the engagement.
+These can stand in the name and in every text: `{{ first_name }}`, `{{ last_name }}`, `{{ company.name }}` and the
+[others of the email](/docs/scenarios/emails/). In a text, `{{ link }}` is the address of the pages. A calendar invitation has no design, only
+a title, a text and a time that you choose, so many working days after the email, in the time zone of the engagement.
 
 **Download a sample** makes the file as a made-up person gets it. Open it in the program that the client uses before you start a
 campaign. To see what really arrives at SIPHON, use **Send me a test** in the campaign: what happens with the file appears there after a
 moment.
+
+### Design a file
+
+The editor works like [that of the pages](/docs/scenarios/editor/), with sheets of paper in the middle. SIPHON makes the Word, Excel,
+PowerPoint, PDF, HTML or SVG file from them, and you can change the kind of file later. Click a text twice to write in it.
+
+**Blocks** at the left has what a file can have: headings and texts, links and buttons, the QR code, pictures, the logo of the company, tables,
+columns, boxes, a new page, and ready-made parts such as a letterhead. Click one to put it behind what is selected, or drag it to its place.
+What you want to use again, you keep with **Keep as a block**.
+
+**Place** says where the selected part stands:
+
+| | |
+|---|---|
+| **In the text** | Between the parts above and below it, at the left, in the middle or at the right |
+| **At the left** or **At the right, with text beside it** | The text goes around it |
+| **Anywhere on the page** | Where you drag it. It holds on to the margins and the middle of the page; with **Alt** it does not. **From the left** and **From above** take exact millimetres, and the arrow keys move it by one, with **Shift** by five |
+
+**Style** has fonts, sizes, colours, borders and spaces, in points and millimetres. **Page** has the size of the paper, upright or sideways, its
+margins and its colour, and the font of the whole file. A link becomes a button with **Looks like a button**, and a picture leads to the
+pages with **Lead to the campaign**.
+
+Some things depend on the kind of file:
+
+- **Excel** keeps texts in rows and columns. The QR code and pictures can stand anywhere.
+- **PowerPoint** makes a slide of every page.
+- The fonts are Arial, Calibri, Times New Roman and Courier New, because every computer with Office has them.
+- Word can break lines a little differently from the editor. Look at a sample before you start.
+
+**To correct** says what would go wrong. A PDF with neither a link nor a QR code is an example: nobody would know whether it was opened.
 
 ### A file of your own
 
