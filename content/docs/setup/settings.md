@@ -17,7 +17,7 @@ Most installations need to change nothing. These are the settings:
 | `ALLOWED_HOSTS` | The names under which people and agents reach SIPHON, separated by commas |
 | `PUBLIC_URL` | The address of SIPHON, with the port unless it is 443. Agents and links in emails to accounts use it |
 | `SECURE_SSL_REDIRECT` | `true` behind a reverse proxy with HTTPS: cookies go over HTTPS only |
-| `USE_X_FORWARDED_FOR` | `true` behind a reverse proxy: the limit for wrong passwords counts the address that the proxy reports |
+| `USE_X_FORWARDED_FOR` | `true` behind a reverse proxy: the limits for wrong and forgotten passwords count the address that the proxy reports. Without it, everybody counts as one, and one person can use them up for all |
 | `LOCAL_TLS` | `true`: SIPHON answers HTTPS itself, see [Local certificates](/docs/setup/https/#local-certificates) |
 | `DATABASE_URL` | Where PostgreSQL is |
 | `BACKUP_KEEP` | How many [backups](/docs/setup/backups/) are kept, 30 if nothing is set |

@@ -41,8 +41,8 @@ why only on machines for testing.
 To use other ports, or only one address of the machine, copy `.env.example` to `.env` and change `HTTP_PORT`,
 `HTTPS_PORT` or `BIND` there before you run the script.
 
-When people come over IPv6, SIPHON sees the address of Docker instead of theirs, so its limit for wrong passwords
-counts them all together. To answer over IPv4 only, set `BIND` to the IPv4 address of the machine.
+When people come over IPv6, SIPHON sees the address of Docker instead of theirs, so its limits for wrong and forgotten
+passwords count them all together, and one person can use them up for all. To answer over IPv4 only, set `BIND` to the IPv4 address of the machine.
 
 The proxy signs nobody in, so leave `REMOTE_USER_AUTH_ENABLED` off. It removes the header `Remote-User` from what
 people send; another name in `REMOTE_USER_AUTH_HEADER` it would let through.

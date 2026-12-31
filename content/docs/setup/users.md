@@ -17,6 +17,12 @@ Administrators manage accounts under **Users**. An account can have three permis
 An administrator works like everybody else until they press **Administrator mode** in the bar at the top. SIPHON asks them to
 confirm that it is them. The button is orange while the mode is on; press it again to switch it off.
 
+Whoever signs in with single sign-on can confirm it there, too, if the identity provider asks them again and says so
+(`auth_time`). Otherwise SIPHON wants their second factor or their password. Only accounts that have neither in SIPHON can
+always confirm it with single sign-on.
+
+When an administrator sets a new password for somebody else, they choose another one when they sign in.
+
 ## Roles in a company
 
 Everything else depends on the role in each company. Managers of the company and administrators give roles under
