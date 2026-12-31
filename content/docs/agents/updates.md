@@ -5,7 +5,8 @@ description = "Update agents, and what to do when SIPHON gets another certificat
 +++
 
 SIPHON says when an agent is older than the server, and shows the command. It replaces the program and
-keeps everything else. End the agent and start it again afterwards.
+keeps everything else. End the agent and start it again afterwards. There is no way back to an older version:
+it may refuse the folder of the newer one.
 
 An older agent stays connected, so a stop reaches it. It serves only what it can handle:
 
