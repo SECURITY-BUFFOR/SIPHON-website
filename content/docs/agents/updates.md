@@ -8,6 +8,15 @@ SIPHON says when an agent is older than the server, and shows the command. It re
 keeps everything else. End the agent and start it again afterwards. There is no way back to an older version:
 it may refuse the folder of the newer one.
 
+An agent in a container gets the new version by a new container with the same volume. Address, code and key are not needed again. Add
+the other options of its first start:
+
+```sh
+docker rm -f agent
+docker run --name agent -v siphon-agent:/var/lib/siphon-agent --network host --user root \
+  ghcr.io/security-buffor/siphon-agent:<version>
+```
+
 An older agent stays connected, so a stop reaches it. It serves only what it can handle:
 
 | Version of the agent | |

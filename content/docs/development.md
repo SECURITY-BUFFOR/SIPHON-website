@@ -22,7 +22,8 @@ app and runs the server. `scripts/dev.sh --web` builds the web app again.
 |---|---|
 | `scripts/test.sh` | Formatting, clippy and all Rust tests, with a database of their own |
 | `scripts/e2e.sh` | The web app in a browser. Needs Chromium |
-| `scripts/install-test.sh` | Installs, updates, backs up and restores SIPHON and sets up agents, in throwaway containers |
+| `scripts/install-test.sh` | Installs, updates, backs up and restores SIPHON and sets up agents, in throwaway containers. `scripts/install-test.sh checks` needs no Docker and takes seconds |
+| `cargo deny check` | Libraries with known holes, their licences and sources, as in `deny.toml`. GitHub runs it for every release and once a week |
 
 Do not run the last two at the same time: Chromium drops its connections when a container starts.
 

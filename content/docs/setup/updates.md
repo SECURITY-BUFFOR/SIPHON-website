@@ -12,8 +12,22 @@ deploy/update.sh --image ghcr.io/security-buffor/siphon:0.12.0    # installed fr
 ```
 
 The script makes a backup first and checks SIPHON afterwards. From source, it gets the new version with `git pull`; when
-the branch has no remote, it builds the source as it is in the folder. There is no way back to an older version
-except [restoring](/docs/setup/backups/) that backup into a new installation of the older version.
+the branch has no remote, it builds the source as it is in the folder. An installation from an image needs the name of the new
+one, as above: without it, the script fetches the same version again. It also brings the files in `deploy` of that version; for
+an unpacked archive it prints the command that gets them.
+
+Every run also gets the newest packages of the system in the image, such as OpenSSL, and the newest PostgreSQL 16 and proxy. So it
+is worth running now and then without a new version, too.
+
+## When an update fails
+
+The script says what went wrong and prints the steps that go back to the version before, with the backup that it has just made.
+What was entered after that backup is lost, also results that agents have sent since then, and campaigns are paused. Agents that
+were updated already stay at their version.
+
+Otherwise there is no way back to an older version.
+
+## What is new
 
 The [changelog](https://github.com/SECURITY-BUFFOR/SIPHON/blob/main/CHANGELOG.md) says what is new.
 

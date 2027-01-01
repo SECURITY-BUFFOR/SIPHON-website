@@ -30,12 +30,18 @@ starts everything and creates the account.
 
 | Option | |
 |---|---|
-| `--host siphon.your-company.com` | The name under which people open SIPHON, instead of being asked for it. |
+| `--host siphon.your-company.com` | The name under which people open SIPHON, instead of being asked for it. Only the name, without `https://`, port and path. |
 | `--port 127.0.0.1:8100` | Where SIPHON listens. Keep it on `127.0.0.1` when the proxy runs on the same machine. |
 | `--image ghcr.io/security-buffor/siphon:0.12.0` | Use a [ready-made image](https://github.com/SECURITY-BUFFOR/SIPHON/releases) or one of your own instead of building it here. |
 | `--proxy` | Set up the [HTTPS proxy](/docs/setup/https/#the-proxy-that-comes-with-siphon), too. Leave it out for your own. |
 | `--local` | SIPHON answers HTTPS itself, see [Local certificates](/docs/setup/https/#local-certificates). No proxy is needed. |
 | `--no-tls` | For trying SIPHON out without HTTPS. Never with real data. |
+
+Instead of cloning the repository, you can unpack the archive of a [release](https://github.com/SECURITY-BUFFOR/SIPHON/releases),
+`siphon-<version>-deploy.tar.gz`. Its installer takes the image of that version.
+
+For a second SIPHON on the same machine, give it a name and a port of its own:
+`COMPOSE_PROJECT_NAME=siphon2 deploy/install.sh --port 127.0.0.1:8101`.
 
 Without questions: pass `--host`, and set `SIPHON_ADMIN` and `SIPHON_PASSWORD` for the script.
 

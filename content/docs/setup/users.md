@@ -35,6 +35,10 @@ Administrators link accounts to what the identity provider sends about somebody,
 an address is not verified (`email_verified`), nobody is signed in with it. Some providers never say it. To let in only addresses that are
 verified for certain, add `"require_email_verified": true` to the provider.
 
+**Default sign-in method** under **Settings** names the provider that people are sent to without asking. After signing out, and
+when the provider refused somebody, they see SIPHON's own page with all ways to sign in. It is always there under
+`/login?local=1`.
+
 ## Roles in a company
 
 Everything else depends on the role in each company. Managers of the company and administrators give roles under
